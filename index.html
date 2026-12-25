@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPK ELECTRE: Pemeringkatan Kinerja Karyawan Divisi Sales PT. Rizky Rijaya Karya</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --info: #0369a1;
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --orange: #c2410c;
+      --orange-bg: #fff7ed;
+      --orange-border: #fed7aa;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 18px 28px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .status-dot.edited { background: #fbbf24; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover:not(:disabled) { background: #065f46; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-reset:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn:hover { color: var(--primary); background: var(--surface-alt); }
+    .nav-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 22px auto 48px;
+      padding: 0 28px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Alerts & Notices */
+    .notice {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 11px 15px;
+      font-size: 12.5px;
+      margin-bottom: 16px;
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 11px 15px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #92400e;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .card-body { padding: 18px 20px; }
+    .card-body.no-pad { padding: 0; }
+
+    /* Form Controls */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input, .select {
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #ffffff;
+      font-family: inherit;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .input-sm {
+      padding: 5px 8px;
+      font-size: 13px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .score-field {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .score-field-label {
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+
+    .score-field-label strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .score-field-label span {
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    .score-input {
+      width: 60px;
+      padding: 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+    }
+
+    .score-input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .scale-input {
+      width: 82px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scale-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+    }
+
+    /* Sub-tabs */
+    .subtabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subtab-btn {
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .subtab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .subtab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 12px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    tbody tr:hover { background: #f8fafc; }
+    td.text-left, th.text-left { text-align: left; }
+    td.num, th.num { font-variant-numeric: tabular-nums; }
+
+    /* Sticky first two columns for wide matrices */
+    table.matrix th:nth-child(1),
+    table.matrix td:nth-child(1) {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #f8fafc;
+      font-weight: 700;
+      min-width: 56px;
+    }
+    table.matrix thead th:nth-child(1) { background: #e2e8f0; z-index: 3; }
+
+    table.matrix th:nth-child(2),
+    table.matrix td:nth-child(2) {
+      position: sticky;
+      left: 56px;
+      z-index: 2;
+      background: #f8fafc;
+      text-align: left;
+      border-right: 2px solid var(--border-strong);
+      min-width: 155px;
+    }
+    table.matrix thead th:nth-child(2) { background: #e2e8f0; z-index: 3; }
+
+    table.matrix td.diag { background: #e2e8f0; color: #64748b; font-weight: 600; }
+    table.matrix td.bin-1 { background: #dcfce7; color: #166534; font-weight: 700; }
+    table.matrix td.bin-0 { color: #94a3b8; }
+
+    /* KPI & Top 3 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    .top3-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .podium-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .podium-card.rank-1 { border-top-color: #eab308; background: linear-gradient(180deg, #fefce8 0%, #ffffff 42%); }
+    .podium-card.rank-2 { border-top-color: #64748b; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 42%); }
+    .podium-card.rank-3 { border-top-color: #d97706; background: linear-gradient(180deg, #fff7ed 0%, #ffffff 42%); }
+
+    .podium-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .rank-1 .podium-badge { background: #fef08a; color: #854d0e; }
+    .rank-2 .podium-badge { background: #e2e8f0; color: #334155; }
+    .rank-3 .podium-badge { background: #fed7aa; color: #9a3412; }
+
+    .podium-name { font-size: 17px; font-weight: 800; margin: 0; }
+    .podium-code { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+
+    .podium-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .podium-metric span { display: block; font-size: 11px; color: var(--text-light); }
+    .podium-metric strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-top   { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .badge-bonus { background: var(--info-bg);    color: var(--info);    border-color: var(--info-border); }
+    .badge-eval  { background: var(--warn-bg);    color: var(--warn);    border-color: var(--warn-border); }
+    .badge-kuat  { background: var(--purple-bg);  color: var(--purple);  border-color: var(--purple-border); }
+    .badge-bina  { background: var(--orange-bg);  color: var(--orange);  border-color: var(--orange-border); }
+    .badge-prio  { background: var(--danger-bg);  color: var(--danger);  border-color: var(--danger-border); }
+
+    .diff-pos  { color: var(--success); font-weight: 700; }
+    .diff-neg  { color: var(--danger); font-weight: 700; }
+    .diff-zero { color: var(--text-light); font-weight: 600; }
+
+    .stage-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .stage-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .formula-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      color: #334155;
+      display: inline-block;
+    }
+
+    .bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+    .actions-cell {
+      display: inline-flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 12px;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .topbar, .container, .nav-inner { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>SPK Metode ELECTRE: Penilaian Kinerja Divisi Sales</h1>
+        <p>PT. Rizky Rijaya Karya &bull; Metode Outranking ELECTRE &bull; 9 Kriteria &bull; 3 Periode</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="dataStatusPill">
+          <span class="status-dot" id="dataStatusDot"></span>
+          <span id="dataStatusText">Data Awal 2023 (20 Karyawan)</span>
+        </span>
+        <button type="button" class="btn btn-reset" id="btnReset">Reset ke data awal</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="Navigasi Utama">
+    <div class="nav-inner">
+      <button type="button" class="nav-btn active" data-page="page-hasil">Hasil &amp; Rekomendasi</button>
+      <button type="button" class="nav-btn" data-page="page-karyawan">Data Karyawan</button>
+      <button type="button" class="nav-btn" data-page="page-nilai">Input Nilai</button>
+      <button type="button" class="nav-btn" data-page="page-bobot">Bobot Kriteria</button>
+      <button type="button" class="nav-btn" data-page="page-perhitungan">Perhitungan ELECTRE</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="staleBanner" class="alert alert-warn hidden">
+      <span><strong>Perubahan data terdeteksi.</strong> Klik tombol <em>Hitung ELECTRE</em> untuk memperbarui tabel perhitungan dan hasil peringkat.</span>
+      <button type="button" class="btn btn-primary btn-sm" id="btnRecomputeBanner">Hitung ELECTRE Sekarang</button>
+    </div>
+
+    <!-- HALAMAN 5: HASIL -->
+    <section id="page-hasil" class="page active">
+      <div id="hasilEmptyWarn" class="alert alert-danger hidden"></div>
+
+      <div id="hasilContent">
+        <div class="kpi-grid" id="hasilKpiGrid"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:16px; color:var(--text);">Prioritas Utama: 3 Karyawan Teratas</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-success" id="btnDownloadCsv">Unduh Hasil (CSV)</button>
+            <button type="button" class="btn btn-primary" id="btnDownloadPdf">Unduh Hasil (PDF)</button>
+          </div>
+        </div>
+        <div class="top3-grid" id="top3Grid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Ranking Terurut &amp; Rekomendasi Manajemen</h3>
+              <p class="card-subtitle">Diurutkan berdasarkan Menang &minus; Kalah (M&minus;K) turun, lalu rata-rata terbobot &Sigma;(w<sub>j</sub> &times; x<sub>ij</sub>) turun sebagai pemutus seri.</p>
+            </div>
+          </div>
+          <div class="card-body no-pad">
+            <div class="table-wrap" id="tblRankingFinal"></div>
+          </div>
+        </div>
+
+        <div class="card" id="hrdCompareCard">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Perbandingan Peringkat ELECTRE vs Peringkat HRD 2023</h3>
+              <p class="card-subtitle">Selisih Rank = Rank HRD &minus; Rank ELECTRE (+ naik peringkat, &minus; turun peringkat). Korelasi dihitung dengan korelasi Pearson kedua kolom rank.</p>
+            </div>
+            <div id="correlBadge"></div>
+          </div>
+          <div class="card-body no-pad">
+            <div class="table-wrap" id="tblCompareHrd"></div>
+          </div>
+        </div>
+
+        <div class="notice hidden" id="hrdCompareHiddenNote">
+          <strong>Info Perbandingan HRD:</strong> Tabel perbandingan dan korelasi dengan peringkat HRD 2023 disembunyikan karena daftar karyawan telah diubah dari data awal 2023 (20 karyawan P1–P20). Klik <em>Reset ke data awal</em> untuk melihat perbandingan HRD kembali.
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 1: DATA KARYAWAN (CRUD + CARI) -->
+    <section id="page-karyawan" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="empFormTitle">Tambah Karyawan Baru</h3>
+            <p class="card-subtitle">Masukkan kode unik (mis. P21) dan nama lengkap karyawan. Minimal 2 karyawan agar ELECTRE dapat dihitung.</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="empFormMsg" class="alert hidden"></div>
+          <form id="empForm" class="form-row" autocomplete="off">
+            <input type="hidden" id="empEditOriginalCode" value="" />
+            <div class="form-group">
+              <label for="empCodeInput">Kode Karyawan (Unik)</label>
+              <input type="text" id="empCodeInput" class="input" placeholder="Contoh: P21" style="width:150px;" required />
+            </div>
+            <div class="form-group" style="flex:1; min-width:240px;">
+              <label for="empNameInput">Nama Karyawan</label>
+              <input type="text" id="empNameInput" class="input" placeholder="Masukkan nama lengkap karyawan" required />
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary" id="empSubmitBtn">Tambah Karyawan</button>
+            </div>
+            <div class="form-group">
+              <button type="button" class="btn btn-outline hidden" id="empCancelEditBtn">Batal Ubah</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Daftar Karyawan (<span id="empCountLabel">20</span> Karyawan)</h3>
+            <p class="card-subtitle">Cari berdasarkan kode atau nama, ubah data, hapus (dengan konfirmasi), atau langsung menuju input nilai.</p>
+          </div>
+          <div>
+            <input type="search" id="empSearchInput" class="input input-sm" placeholder="Cari kode atau nama..." style="width:240px;" />
+          </div>
+        </div>
+        <div class="card-body no-pad">
+          <div class="table-wrap" id="tblEmployeesCrud"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: INPUT NILAI (FORM C1-C9 PER KARYAWAN & PERIODE) -->
+    <section id="page-nilai" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Form Input Nilai Kinerja (C1–C9)</h3>
+            <p class="card-subtitle">Hanya menerima angka bulat 1–5 (1: Kurang Sekali, 2: Kurang, 3: Cukup, 4: Cukup Baik, 5: Baik). Semua kriteria wajib diisi sebelum disimpan.</p>
+          </div>
+          <div class="subtabs" id="scorePeriodTabs">
+            <button type="button" class="subtab-btn active" data-period="0">Jan–Apr 2023</button>
+            <button type="button" class="subtab-btn" data-period="1">Mei–Agu 2023</button>
+            <button type="button" class="subtab-btn" data-period="2">Sep–Des 2023</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="scoreFormMsg" class="alert hidden"></div>
+          <form id="scoreForm" novalidate>
+            <div class="form-row" style="margin-bottom: 12px;">
+              <div class="form-group" style="min-width: 280px;">
+                <label for="scoreEmpSelect">Pilih Karyawan</label>
+                <select id="scoreEmpSelect" class="select"></select>
+              </div>
+              <div class="form-group">
+                <label>Periode Aktif</label>
+                <span class="formula-box" id="scorePeriodBadge">Jan–Apr 2023</span>
+              </div>
+              <div class="form-group" style="margin-left:auto;">
+                <button type="submit" class="btn btn-primary">Simpan Nilai Periode Ini</button>
+              </div>
+            </div>
+
+            <div class="score-grid" id="scoreInputsGrid"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Rekap Nilai Periode <span id="rekapPeriodName">Jan–Apr 2023</span></h3>
+            <p class="card-subtitle">Klik tombol <em>Input / Ubah</em> pada baris karyawan untuk mengisi atau mengedit nilai periode ini.</p>
+          </div>
+        </div>
+        <div class="card-body no-pad">
+          <div class="table-wrap" id="tblPeriodOverview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: BOBOT KRITERIA (SKALA BISA DIUBAH > 0) -->
+    <section id="page-bobot" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Kriteria Penilaian &amp; Bobot Ternormalisasi (W<sub>j</sub>)</h3>
+            <p class="card-subtitle">Ubah nilai skala tiap kriteria (harus lebih dari 0). Bobot ternormalisasi dihitung otomatis dan tersimpan.</p>
+          </div>
+          <span class="formula-box">w<sub>j</sub> = skala<sub>j</sub> / &Sigma; skala</span>
+        </div>
+        <div class="card-body">
+          <div id="weightMsg" class="alert alert-danger hidden"></div>
+        </div>
+        <div class="card-body no-pad">
+          <div class="table-wrap" id="tblCriteria"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: PERHITUNGAN ELECTRE (TOMBOL HITUNG + TAHAPAN) -->
+    <section id="page-perhitungan" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Eksekusi Perhitungan Metode ELECTRE</h3>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnRunElectre">Hitung ELECTRE</button>
+        </div>
+      </div>
+
+      <div id="calcErrorBox" class="alert alert-danger hidden"></div>
+
+      <div id="calcWrapper">
+        <div class="stage-pills">
+          <a class="stage-pill" href="#tahap-1">1. Matriks Keputusan (X)</a>
+          <a class="stage-pill" href="#tahap-2">2. Normalisasi (R)</a>
+          <a class="stage-pill" href="#tahap-3">3. Terbobot (V)</a>
+          <a class="stage-pill" href="#tahap-4">4. Concordance (C) &amp; Discordance (D)</a>
+          <a class="stage-pill" href="#tahap-5">5. Ambang &amp; Dominan (F, G)</a>
+          <a class="stage-pill" href="#tahap-6">6. Agregat (E)</a>
+          <a class="stage-pill" href="#tahap-7">7. Eliminasi &amp; Perankingan</a>
+        </div>
+        <div id="calcContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "spk_electre_rrk_2023_v2";
+      const PERIOD_NAMES = ["Jan–Apr 2023", "Mei–Agu 2023", "Sep–Des 2023"];
+
+      const DEFAULT_CRITERIA = [
+        { code: "C1", name: "Kualitas Kerja", type: "Benefit", scale: 0.8 },
+        { code: "C2", name: "Kedisiplinan", type: "Benefit", scale: 0.7 },
+        { code: "C3", name: "Etika dan Perilaku", type: "Benefit", scale: 0.6 },
+        { code: "C4", name: "Inisiatif", type: "Benefit", scale: 0.6 },
+        { code: "C5", name: "Target Kerja", type: "Benefit", scale: 0.9 },
+        { code: "C6", name: "Tanggung Jawab", type: "Benefit", scale: 0.8 },
+        { code: "C7", name: "Motivasi", type: "Benefit", scale: 0.4 },
+        { code: "C8", name: "Kerja Sama", type: "Benefit", scale: 0.5 },
+        { code: "C9", name: "Pemahaman Terhadap Tugas", type: "Benefit", scale: 0.5 }
+      ];
+
+      const HRD_REFERENCE = {
+        P1:  { score: 3.41, rank: 13 },
+        P2:  { score: 3.56, rank: 8  },
+        P3:  { score: 2.98, rank: 20 },
+        P4:  { score: 3.67, rank: 6  },
+        P5:  { score: 3.45, rank: 12 },
+        P6:  { score: 3.63, rank: 7  },
+        P7:  { score: 3.48, rank: 11 },
+        P8:  { score: 3.63, rank: 5  },
+        P9:  { score: 4.74, rank: 1  },
+        P10: { score: 3.52, rank: 9  },
+        P11: { score: 3.37, rank: 14 },
+        P12: { score: 3.41, rank: 15 },
+        P13: { score: 3.63, rank: 4  },
+        P14: { score: 3.45, rank: 10 },
+        P15: { score: 3.67, rank: 3  },
+        P16: { score: 3.29, rank: 17 },
+        P17: { score: 4.33, rank: 2  },
+        P18: { score: 3.29, rank: 18 },
+        P19: { score: 3.45, rank: 16 },
+        P20: { score: 3.22, rank: 19 }
+      };
+
+      const DEFAULT_EMPLOYEES = [
+        { code: "P1",  name: "Atin Supriatin",    periods: [[3,3,3,3,3,3,3,3,3], [3,4,3,3,4,3,3,4,3], [4,4,4,3,4,4,4,4,3]] },
+        { code: "P2",  name: "Soni Sandra",       periods: [[3,4,3,3,3,4,3,3,3], [4,4,3,4,3,4,4,3,3], [3,4,4,4,4,4,4,3,4]] },
+        { code: "P3",  name: "Amir",              periods: [[3,3,3,3,3,3,3,2,3], [3,3,3,4,3,3,3,3,3], [3,3,4,3,3,3,4,3,4]] },
+        { code: "P4",  name: "Siti Nurjanah",     periods: [[4,3,3,4,3,3,4,3,3], [4,4,4,4,3,4,4,3,4], [4,4,4,4,4,3,4,4,4]] },
+        { code: "P5",  name: "Anisa Nur Azizah",  periods: [[3,3,3,3,4,3,3,3,3], [3,4,3,4,4,3,3,4,3], [3,4,4,4,4,3,4,4,3]] },
+        { code: "P6",  name: "Dana Iswara",       periods: [[3,4,3,3,3,3,3,4,3], [4,4,3,3,4,4,3,4,3], [4,4,4,4,4,4,4,4,4]] },
+        { code: "P7",  name: "Eka Fitrio",        periods: [[3,3,3,3,3,4,3,3,3], [3,4,3,4,3,4,3,4,3], [3,4,4,3,4,4,4,4,4]] },
+        { code: "P8",  name: "Gina Sulistianti",  periods: [[4,3,4,3,3,3,3,3,3], [4,4,4,4,4,3,4,4,3], [4,4,4,4,3,4,4,4,4]] },
+        { code: "P9",  name: "Suandi Setiawan",   periods: [[5,4,5,5,5,4,5,4,5], [5,4,5,5,5,4,5,4,5], [5,5,5,5,5,4,5,5,5]] },
+        { code: "P10", name: "Yogi Tri Saputra",  periods: [[2,4,3,3,3,4,4,3,5], [3,4,3,4,3,4,4,3,3], [3,4,4,3,4,4,4,3,4]] },
+        { code: "P11", name: "Muhammat Aryianto", periods: [[3,3,3,3,3,3,3,3,3], [3,4,3,3,4,3,3,4,3], [3,4,4,3,4,3,4,4,4]] },
+        { code: "P12", name: "Adi Santoso",       periods: [[3,3,4,3,3,3,3,3,3], [3,4,4,3,3,3,4,3,4], [3,4,4,3,4,3,4,3,4]] },
+        { code: "P13", name: "Dika Reksa Aulia",  periods: [[4,3,3,3,3,3,3,3,3], [4,4,3,4,4,3,4,4,4], [4,4,4,4,4,4,4,4,4]] },
+        { code: "P14", name: "Yuni Dwi Lestari",  periods: [[3,3,3,4,3,3,3,3,3], [3,4,3,4,4,3,3,4,4], [3,4,4,4,4,3,4,4,4]] },
+        { code: "P15", name: "Aditya Rahman",     periods: [[3,4,3,3,3,3,3,4,3], [4,4,4,4,3,4,4,4,4], [4,4,4,4,4,4,4,3,4]] },
+        { code: "P16", name: "Muhammad Gatan",    periods: [[3,3,3,3,3,3,3,3,3], [3,3,4,3,4,3,4,3,4], [3,3,4,3,4,3,4,3,4]] },
+        { code: "P17", name: "Adinda Putri",      periods: [[5,4,5,4,4,4,4,4,4], [5,4,5,4,4,4,4,4,4], [5,5,4,5,4,4,4,5,4]] },
+        { code: "P18", name: "Risa Septiani",     periods: [[3,3,3,3,3,3,3,3,3], [3,3,4,3,4,3,3,4,4], [3,3,4,3,4,3,4,4,4]] },
+        { code: "P19", name: "Erik Setiawan",     periods: [[3,3,4,3,3,3,3,3,3], [3,4,4,3,4,3,4,3,4], [3,4,4,4,4,3,4,3,4]] },
+        { code: "P20", name: "Ramadhan Fakhry",   periods: [[3,3,3,3,3,3,3,3,3], [3,3,3,4,3,3,4,3,4], [3,3,4,3,3,3,4,3,4]] }
+      ];
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (
+              parsed &&
+              Array.isArray(parsed.criteria) &&
+              parsed.criteria.length === 9 &&
+              Array.isArray(parsed.employees) &&
+              parsed.employees.length >= 2
+            ) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // ignore corrupted storage
+        }
+        return {
+          criteria: deepClone(DEFAULT_CRITERIA),
+          employees: deepClone(DEFAULT_EMPLOYEES)
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {
+          // ignore quota errors
+        }
+      }
+
+      function isEmployeeListDefault(employees) {
+        if (employees.length !== DEFAULT_EMPLOYEES.length) return false;
+        const defaultCodes = new Set(DEFAULT_EMPLOYEES.map((e) => e.code));
+        for (let i = 0; i < employees.length; i++) {
+          if (!defaultCodes.has(employees[i].code)) return false;
+        }
+        return true;
+      }
+
+      function isDataDefault() {
+        return (
+          JSON.stringify(appState.criteria) === JSON.stringify(DEFAULT_CRITERIA) &&
+          JSON.stringify(appState.employees) === JSON.stringify(DEFAULT_EMPLOYEES)
+        );
+      }
+
+      function isEmployeePeriodComplete(emp, periodIdx) {
+        const arr = emp.periods[periodIdx];
+        if (!Array.isArray(arr) || arr.length !== 9) return false;
+        return arr.every((v) => Number.isInteger(v) && v >= 1 && v <= 5);
+      }
+
+      function isEmployeeFullyComplete(emp) {
+        return [0, 1, 2].every((p) => isEmployeePeriodComplete(emp, p));
+      }
+
+      function getIncompleteEmployees(employees) {
+        return employees.filter((e) => !isEmployeeFullyComplete(e));
+      }
+
+      // ============================================================
+      // ALGORITMA ELECTRE (Bagian 6 PRD, tanpa pembulatan di tengah)
+      // ============================================================
+      function getRecommendation(urutan, totalN) {
+        if (urutan <= 3) return "Terbaik + bonus";
+        if (urutan <= 10) return "Bonus";
+        if (urutan <= 13) return "Evaluasi berkala";
+        if (urutan === 14) return "Penguatan";
+        if (totalN >= 15 && urutan >= totalN - 1) return "Pembinaan prioritas";
+        return "Pembinaan";
+      }
+
+      function getRecommendationBadgeClass(label) {
+        switch (label) {
+          case "Terbaik + bonus": return "badge-top";
+          case "Bonus": return "badge-bonus";
+          case "Evaluasi berkala": return "badge-eval";
+          case "Penguatan": return "badge-kuat";
+          case "Pembinaan": return "badge-bina";
+          default: return "badge-prio";
+        }
+      }
+
+      function pearsonCorrelation(x, y) {
+        const n = x.length;
+        if (n < 2) return 0;
+        const meanX = x.reduce((a, b) => a + b, 0) / n;
+        const meanY = y.reduce((a, b) => a + b, 0) / n;
+        let num = 0, denX = 0, denY = 0;
+        for (let i = 0; i < n; i++) {
+          const dx = x[i] - meanX;
+          const dy = y[i] - meanY;
+          num += dx * dy;
+          denX += dx * dx;
+          denY += dy * dy;
+        }
+        const den = Math.sqrt(denX * denY);
+        return den === 0 ? 0 : num / den;
+      }
+
+      function computeElectre(criteria, employees) {
+        const m = employees.length;
+        const n = criteria.length;
+
+        if (m < 2) {
+          throw new Error("Minimal dibutuhkan 2 karyawan untuk menjalankan perhitungan ELECTRE.");
+        }
+
+        const incomplete = getIncompleteEmployees(employees);
+        if (incomplete.length > 0) {
+          const listStr = incomplete.map((e) => e.code + " (" + e.name + ")").join(", ");
+          throw new Error("Masih ada karyawan yang nilainya belum lengkap (C1–C9 pada 3 periode): " + listStr + ". Silakan lengkapi di halaman Input Nilai terlebih dahulu.");
+        }
+
+        for (let j = 0; j < n; j++) {
+          if (typeof criteria[j].scale !== "number" || isNaN(criteria[j].scale) || criteria[j].scale <= 0) {
+            throw new Error("Skala kriteria " + criteria[j].code + " harus lebih dari 0.");
+          }
+        }
+
+        const totalScale = criteria.reduce((acc, c) => acc + c.scale, 0);
+        const weights = criteria.map((c) => c.scale / totalScale);
+
+        const X = [];
+        for (let i = 0; i < m; i++) {
+          const row = [];
+          for (let j = 0; j < n; j++) {
+            const p = employees[i].periods;
+            row.push((p[0][j] + p[1][j] + p[2][j]) / 3);
+          }
+          X.push(row);
+        }
+
+        const colNorms = [];
+        for (let j = 0; j < n; j++) {
+          let sumSq = 0;
+          for (let i = 0; i < m; i++) {
+            sumSq += X[i][j] * X[i][j];
+          }
+          colNorms.push(Math.sqrt(sumSq));
+        }
+
+        const R = [];
+        for (let i = 0; i < m; i++) {
+          const row = [];
+          for (let j = 0; j < n; j++) {
+            row.push(colNorms[j] === 0 ? 0 : X[i][j] / colNorms[j]);
+          }
+          R.push(row);
+        }
+
+        const V = [];
+        for (let i = 0; i < m; i++) {
+          const row = [];
+          for (let j = 0; j < n; j++) {
+            row.push(R[i][j] * weights[j]);
+          }
+          V.push(row);
+        }
+
+        const C = Array.from({ length: m }, () => Array(m).fill(null));
+        const D = Array.from({ length: m }, () => Array(m).fill(null));
+        let sumC = 0;
+        let sumD = 0;
+        const pairCount = m * (m - 1);
+
+        for (let k = 0; k < m; k++) {
+          for (let l = 0; l < m; l++) {
+            if (k === l) continue;
+
+            let cVal = 0;
+            for (let j = 0; j < n; j++) {
+              if (V[k][j] >= V[l][j]) {
+                cVal += weights[j];
+              }
+            }
+            C[k][l] = cVal;
+            sumC += cVal;
+
+            let maxDis = 0;
+            let maxAll = 0;
+            for (let j = 0; j < n; j++) {
+              const diffLK = V[l][j] - V[k][j];
+              if (diffLK > maxDis) maxDis = diffLK;
+              const absDiff = Math.abs(diffLK);
+              if (absDiff > maxAll) maxAll = absDiff;
+            }
+            const dVal = maxAll === 0 ? 0 : maxDis / maxAll;
+            D[k][l] = dVal;
+            sumD += dVal;
+          }
+        }
+
+        const cBar = sumC / pairCount;
+        const dBar = sumD / pairCount;
+
+        const F = Array.from({ length: m }, () => Array(m).fill(null));
+        const G = Array.from({ length: m }, () => Array(m).fill(null));
+        const E = Array.from({ length: m }, () => Array(m).fill(null));
+        let countF1 = 0, countG1 = 0, countE1 = 0;
+
+        for (let k = 0; k < m; k++) {
+          for (let l = 0; l < m; l++) {
+            if (k === l) continue;
+            const fVal = C[k][l] >= cBar ? 1 : 0;
+            const gVal = D[k][l] <= dBar ? 1 : 0;
+            const eVal = fVal * gVal;
+            F[k][l] = fVal;
+            G[k][l] = gVal;
+            E[k][l] = eVal;
+            countF1 += fVal;
+            countG1 += gVal;
+            countE1 += eVal;
+          }
+        }
+
+        const showHrdComparison = isEmployeeListDefault(employees);
+        const rows = [];
+
+        for (let i = 0; i < m; i++) {
+          let menang = 0;
+          let kalah = 0;
+          for (let l = 0; l < m; l++) {
+            if (i === l) continue;
+            menang += E[i][l];
+            kalah += E[l][i];
+          }
+          const selisihMK = menang - kalah;
+
+          let weightedAvg = 0;
+          for (let j = 0; j < n; j++) {
+            weightedAvg += weights[j] * X[i][j];
+          }
+
+          const ref = HRD_REFERENCE[employees[i].code] || null;
+          rows.push({
+            index: i,
+            code: employees[i].code,
+            name: employees[i].name,
+            hrdScore: showHrdComparison && ref ? ref.score : null,
+            hrdRank: showHrdComparison && ref ? ref.rank : null,
+            menang,
+            kalah,
+            selisihMK,
+            weightedAvg,
+            electreRank: 1,
+            rankDiff: null,
+            order: 1,
+            recommendation: ""
+          });
+        }
+
+        const mkSortedDesc = rows.map((r) => r.selisihMK).sort((a, b) => b - a);
+        for (let i = 0; i < m; i++) {
+          rows[i].electreRank = mkSortedDesc.indexOf(rows[i].selisihMK) + 1;
+          if (showHrdComparison && rows[i].hrdRank !== null) {
+            rows[i].rankDiff = rows[i].hrdRank - rows[i].electreRank;
+          }
+        }
+
+        const sortedRows = rows.slice().sort((a, b) => {
+          if (b.selisihMK !== a.selisihMK) return b.selisihMK - a.selisihMK;
+          if (b.weightedAvg !== a.weightedAvg) return b.weightedAvg - a.weightedAvg;
+          return a.index - b.index;
+        });
+
+        for (let idx = 0; idx < m; idx++) {
+          const urutan = idx + 1;
+          sortedRows[idx].order = urutan;
+          sortedRows[idx].recommendation = getRecommendation(urutan, m);
+        }
+
+        let correlation = null;
+        if (showHrdComparison) {
+          const hrdRanks = rows.map((r) => r.hrdRank);
+          const elecRanks = rows.map((r) => r.electreRank);
+          correlation = pearsonCorrelation(hrdRanks, elecRanks);
+        }
+
+        return {
+          criteria: deepClone(criteria),
+          employees: employees.map((e) => ({ code: e.code, name: e.name })),
+          totalScale,
+          weights,
+          colNorms,
+          X, R, V, C, D,
+          cBar, dBar,
+          F, G, E,
+          countF1, countG1, countE1,
+          pairCount,
+          rowsUnsorted: rows,
+          rowsSorted: sortedRows,
+          showHrdComparison,
+          correlation
+        };
+      }
+
+      function fmt(val, dec) {
+        return Number(val).toFixed(dec);
+      }
+
+      function fmtDiff(d) {
+        if (d > 0) return '<span class="diff-pos">+' + d + "</span>";
+        if (d < 0) return '<span class="diff-neg">' + d + "</span>";
+        return '<span class="diff-zero">0</span>';
+      }
+
+      let appState = loadState();
+      let lastResult = null;
+      let isResultStale = false;
+      let activeScorePeriod = 0;
+      let selectedScoreEmpCode = appState.employees[0] ? appState.employees[0].code : "";
+      let employeeSearchQuery = "";
+
+      function setBannerStale(stale) {
+        isResultStale = stale;
+        const banner = document.getElementById("staleBanner");
+        if (stale) banner.classList.remove("hidden");
+        else banner.classList.add("hidden");
+      }
+
+      function updateHeaderStatus() {
+        const dot = document.getElementById("dataStatusDot");
+        const txt = document.getElementById("dataStatusText");
+        const count = appState.employees.length;
+        if (isDataDefault()) {
+          dot.classList.remove("edited");
+          txt.textContent = "Data Awal 2023 (" + count + " Karyawan)";
+        } else {
+          dot.classList.add("edited");
+          txt.textContent = "Data Diubah (" + count + " Karyawan)";
+        }
+      }
+
+      function runCalculationAndRender() {
+        const calcErr = document.getElementById("calcErrorBox");
+        const calcWrap = document.getElementById("calcWrapper");
+        const hasilWarn = document.getElementById("hasilEmptyWarn");
+        const hasilContent = document.getElementById("hasilContent");
+
+        try {
+          lastResult = computeElectre(appState.criteria, appState.employees);
+          setBannerStale(false);
+          calcErr.classList.add("hidden");
+          calcWrap.classList.remove("hidden");
+          hasilWarn.classList.add("hidden");
+          hasilContent.classList.remove("hidden");
+          renderHasil(lastResult);
+          renderCalculations(lastResult);
+        } catch (err) {
+          lastResult = null;
+          calcErr.textContent = err.message;
+          calcErr.classList.remove("hidden");
+          calcWrap.classList.add("hidden");
+          hasilWarn.textContent = err.message;
+          hasilWarn.classList.remove("hidden");
+          hasilContent.classList.add("hidden");
+        }
+      }
+
+      function switchPage(pageId) {
+        document.querySelectorAll(".nav-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-page") === pageId);
+        });
+        document.querySelectorAll(".page").forEach((p) => {
+          p.classList.toggle("active", p.id === pageId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // RENDER: HALAMAN 1: DATA KARYAWAN
+      function showEmpFormMessage(type, text) {
+        const el = document.getElementById("empFormMsg");
+        el.className = "alert alert-" + type;
+        el.textContent = text;
+        el.classList.remove("hidden");
+      }
+
+      function hideEmpFormMessage() {
+        document.getElementById("empFormMsg").classList.add("hidden");
+      }
+
+      function resetEmpForm() {
+        document.getElementById("empEditOriginalCode").value = "";
+        document.getElementById("empCodeInput").value = "";
+        document.getElementById("empNameInput").value = "";
+        document.getElementById("empFormTitle").textContent = "Tambah Karyawan Baru";
+        document.getElementById("empSubmitBtn").textContent = "Tambah Karyawan";
+        document.getElementById("empCancelEditBtn").classList.add("hidden");
+      }
+
+      function renderEmployeesCrud() {
+        document.getElementById("empCountLabel").textContent = String(appState.employees.length);
+        const q = employeeSearchQuery.trim().toLowerCase();
+        const filtered = appState.employees.filter(
+          (e) =>
+            !q ||
+            e.code.toLowerCase().includes(q) ||
+            e.name.toLowerCase().includes(q)
+        );
+
+        const wrap = document.getElementById("tblEmployeesCrud");
+        if (filtered.length === 0) {
+          wrap.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">Tidak ada karyawan yang cocok dengan pencarian "<strong>${escapeHtml(employeeSearchQuery)}</strong>".</div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((emp, idx) => {
+            const pStatuses = [0, 1, 2].map((p) =>
+              isEmployeePeriodComplete(emp, p)
+                ? '<span class="badge badge-top">Lengkap</span>'
+                : '<span class="badge badge-prio">Belum diisi</span>'
+            );
+            const canDelete = appState.employees.length > 2;
+            return `
+              <tr>
+                <td class="num">${idx + 1}</td>
+                <td><strong>${escapeHtml(emp.code)}</strong></td>
+                <td class="text-left">${escapeHtml(emp.name)}</td>
+                <td>${pStatuses[0]}</td>
+                <td>${pStatuses[1]}</td>
+                <td>${pStatuses[2]}</td>
+                <td>
+                  <div class="actions-cell">
+                    <button type="button" class="btn btn-outline btn-sm" data-action="go-score" data-code="${escapeHtml(emp.code)}">Input Nilai</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="edit-emp" data-code="${escapeHtml(emp.code)}">Ubah</button>
+                    <button type="button" class="btn btn-danger-outline btn-sm" data-action="delete-emp" data-code="${escapeHtml(emp.code)}" ${canDelete ? "" : "disabled title='Minimal 2 karyawan'"}>Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kode</th>
+                <th class="text-left">Nama Karyawan</th>
+                <th>Jan–Apr</th>
+                <th>Mei–Agu</th>
+                <th>Sep–Des</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      // RENDER: HALAMAN 2: INPUT NILAI
+      function showScoreFormMessage(type, text) {
+        const el = document.getElementById("scoreFormMsg");
+        el.className = "alert alert-" + type;
+        el.textContent = text;
+        el.classList.remove("hidden");
+      }
+
+      function hideScoreFormMessage() {
+        document.getElementById("scoreFormMsg").classList.add("hidden");
+      }
+
+      function renderScorePage() {
+        const select = document.getElementById("scoreEmpSelect");
+        if (!appState.employees.some((e) => e.code === selectedScoreEmpCode)) {
+          selectedScoreEmpCode = appState.employees[0] ? appState.employees[0].code : "";
+        }
+
+        select.innerHTML = appState.employees
+          .map((e) => {
+            const incompleteTag = isEmployeePeriodComplete(e, activeScorePeriod) ? "" : " (Belum diisi)";
+            const sel = e.code === selectedScoreEmpCode ? " selected" : "";
+            return `<option value="${escapeHtml(e.code)}"${sel}>${escapeHtml(e.code)} - ${escapeHtml(e.name)}${incompleteTag}</option>`;
+          })
+          .join("");
+
+        document.getElementById("scorePeriodBadge").textContent = PERIOD_NAMES[activeScorePeriod];
+        document.getElementById("rekapPeriodName").textContent = PERIOD_NAMES[activeScorePeriod];
+
+        const emp = appState.employees.find((e) => e.code === selectedScoreEmpCode);
+        const grid = document.getElementById("scoreInputsGrid");
+        if (emp) {
+          const vals = emp.periods[activeScorePeriod];
+          grid.innerHTML = appState.criteria
+            .map((c, j) => {
+              const v = vals[j] === null || vals[j] === undefined ? "" : vals[j];
+              return `
+                <div class="score-field">
+                  <div class="score-field-label">
+                    <strong>${escapeHtml(c.code)} - ${escapeHtml(c.name)}</strong>
+                    <span>Skala 1–5 (${escapeHtml(c.type)})</span>
+                  </div>
+                  <input
+                    type="number"
+                    min="1"
+                    max="5"
+                    step="1"
+                    required
+                    value="${v}"
+                    class="score-input"
+                    data-crit="${j}"
+                    aria-label="Nilai ${escapeHtml(c.code)}"
+                  />
+                </div>
+              `;
+            })
+            .join("");
+        } else {
+          grid.innerHTML = "";
+        }
+
+        const hdrCols = appState.criteria.map((c) => `<th title="${escapeHtml(c.name)}">${escapeHtml(c.code)}</th>`).join("");
+        const bodyRows = appState.employees
+          .map((e) => {
+            const vals = e.periods[activeScorePeriod];
+            const complete = isEmployeePeriodComplete(e, activeScorePeriod);
+            const avgText = complete
+              ? fmt(vals.reduce((a, b) => a + b, 0) / appState.criteria.length, 2)
+              : '<span class="badge badge-prio">Belum lengkap</span>';
+            const cells = vals
+              .map((v) =>
+                v === null || v === undefined
+                  ? '<td style="color:var(--danger); font-weight:700;">&minus;</td>'
+                  : `<td class="num">${v}</td>`
+              )
+              .join("");
+            const activeRowStyle = e.code === selectedScoreEmpCode ? ' style="background:#eff6ff;"' : "";
+            return `
+              <tr${activeRowStyle}>
+                <td><strong>${escapeHtml(e.code)}</strong></td>
+                <td class="text-left">${escapeHtml(e.name)}</td>
+                ${cells}
+                <td class="num">${avgText}</td>
+                <td>
+                  <button type="button" class="btn btn-outline btn-sm" data-action="select-score-emp" data-code="${escapeHtml(e.code)}">Input / Ubah</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        document.getElementById("tblPeriodOverview").innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th class="text-left">Nama Karyawan</th>
+                ${hdrCols}
+                <th>Rata-rata</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        `;
+      }
+
+      // RENDER: HALAMAN 3: BOBOT KRITERIA (EDITABLE)
+      function renderCriteriaTable() {
+        const totalScale = appState.criteria.reduce((acc, c) => acc + c.scale, 0);
+        const rowsHtml = appState.criteria
+          .map((c, j) => {
+            const w = totalScale > 0 ? c.scale / totalScale : 0;
+            const pct = w * 100;
+            return `
+              <tr>
+                <td><strong>${escapeHtml(c.code)}</strong></td>
+                <td class="text-left">${escapeHtml(c.name)}</td>
+                <td><span class="badge badge-bonus">${escapeHtml(c.type)}</span></td>
+                <td>
+                  <input
+                    type="number"
+                    min="0.01"
+                    step="0.1"
+                    value="${c.scale}"
+                    class="scale-input"
+                    data-crit-idx="${j}"
+                    aria-label="Skala ${escapeHtml(c.code)}"
+                  />
+                </td>
+                <td class="num" id="wCell_${j}"><strong>${fmt(w, 4)}</strong></td>
+                <td class="text-left num" id="pctCell_${j}">
+                  <span class="bar-track"><span class="bar-fill" style="width:${Math.min(100, pct * 5)}%"></span></span>
+                  ${fmt(pct, 2)}%
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        document.getElementById("tblCriteria").innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th class="text-left">Nama Kriteria</th>
+                <th>Jenis</th>
+                <th>Skala (> 0)</th>
+                <th>Bobot Ternormalisasi (w<sub>j</sub>)</th>
+                <th class="text-left">Persentase</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr style="background:#f1f5f9; font-weight:700;">
+                <td colspan="3" class="text-left">Total</td>
+                <td class="num" id="totalScaleCell">${fmt(totalScale, 2)}</td>
+                <td class="num">1.0000</td>
+                <td class="text-left num">100.00%</td>
+              </tr>
+            </tfoot>
+          </table>
+        `;
+      }
+
+      function updateCriteriaWeightsInPlace() {
+        const totalScale = appState.criteria.reduce((acc, c) => acc + c.scale, 0);
+        appState.criteria.forEach((c, j) => {
+          const w = totalScale > 0 ? c.scale / totalScale : 0;
+          const pct = w * 100;
+          const wCell = document.getElementById("wCell_" + j);
+          const pctCell = document.getElementById("pctCell_" + j);
+          if (wCell) wCell.innerHTML = "<strong>" + fmt(w, 4) + "</strong>";
+          if (pctCell) {
+            pctCell.innerHTML =
+              '<span class="bar-track"><span class="bar-fill" style="width:' +
+              Math.min(100, pct * 5) +
+              '%"></span></span>' +
+              fmt(pct, 2) +
+              "%";
+          }
+        });
+        const totalCell = document.getElementById("totalScaleCell");
+        if (totalCell) totalCell.textContent = fmt(totalScale, 2);
+      }
+
+      // RENDER: HALAMAN 4: PERHITUNGAN ELECTRE
+      function buildAltCritTable(res, matrix, decimals) {
+        const hdr = res.criteria.map((c) => `<th>${escapeHtml(c.code)}</th>`).join("");
+        const body = res.employees
+          .map((emp, i) => {
+            const cells = matrix[i].map((v) => `<td class="num">${fmt(v, decimals)}</td>`).join("");
+            return `<tr><td><strong>${escapeHtml(emp.code)}</strong></td><td class="text-left">${escapeHtml(emp.name)}</td>${cells}</tr>`;
+          })
+          .join("");
+        return `<table><thead><tr><th>Kode</th><th class="text-left">Nama</th>${hdr}</tr></thead><tbody>${body}</tbody></table>`;
+      }
+
+      function buildPairwiseMatrixTable(res, matrix, isBinary) {
+        const hdr = res.employees.map((e) => `<th>${escapeHtml(e.code)}</th>`).join("");
+        const body = res.employees
+          .map((emp, i) => {
+            const cells = matrix[i]
+              .map((v, j) => {
+                if (i === j) return `<td class="diag">&minus;</td>`;
+                if (isBinary) return `<td class="num ${v === 1 ? "bin-1" : "bin-0"}">${v}</td>`;
+                return `<td class="num">${fmt(v, 4)}</td>`;
+              })
+              .join("");
+            return `<tr><td>${escapeHtml(emp.code)}</td><td>${escapeHtml(emp.name)}</td>${cells}</tr>`;
+          })
+          .join("");
+        return `<table class="matrix"><thead><tr><th>Kode</th><th>Nama</th>${hdr}</tr></thead><tbody>${body}</tbody></table>`;
+      }
+
+      function renderCalculations(res) {
+        document.getElementById("calcContainer").innerHTML = `
+          <div class="card" id="tahap-1">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 1: Matriks Keputusan (X)</h3>
+                <p class="card-subtitle">Rata-rata nilai setiap karyawan pada tiap kriteria dari 3 periode.</p>
+              </div>
+              <span class="formula-box">x<sub>ij</sub> = (P1 + P2 + P3) / 3</span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildAltCritTable(res, res.X, 4)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-2">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 2: Matriks Ternormalisasi (R)</h3>
+                <p class="card-subtitle">Normalisasi vektor per kolom kriteria.</p>
+              </div>
+              <span class="formula-box">r<sub>ij</sub> = x<sub>ij</sub> / &radic;(&Sigma; x<sub>ij</sub>&sup2;)</span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildAltCritTable(res, res.R, 4)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-3">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 3: Matriks Terbobot (V)</h3>
+                <p class="card-subtitle">Perkalian matriks ternormalisasi R dengan bobot kriteria w<sub>j</sub>.</p>
+              </div>
+              <span class="formula-box">v<sub>ij</sub> = r<sub>ij</sub> &times; w<sub>j</sub></span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildAltCritTable(res, res.V, 4)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-4">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 4a: Matriks Concordance (C)</h3>
+                <p class="card-subtitle">Jumlah bobot kriteria di mana v<sub>kj</sub> &ge; v<sub>lj</sub> untuk ${res.pairCount} pasangan k &ne; l.</p>
+              </div>
+              <span class="formula-box">c<sub>kl</sub> = &Sigma; w<sub>j</sub> (v<sub>kj</sub> &ge; v<sub>lj</sub>)</span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildPairwiseMatrixTable(res, res.C, false)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-4b">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 4b: Matriks Discordance (D)</h3>
+                <p class="card-subtitle">Rasio selisih maksimum pada himpunan discordance terhadap selisih maksimum seluruh kriteria.</p>
+              </div>
+              <span class="formula-box">d<sub>kl</sub> = max(0, v<sub>lj</sub> &minus; v<sub>kj</sub>) / max(|v<sub>kj</sub> &minus; v<sub>lj</sub>|)</span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildPairwiseMatrixTable(res, res.D, false)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-5">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 5a: Ambang Batas (Threshold)</h3>
+                <p class="card-subtitle">Rata-rata dari ${res.pairCount} pasangan luar diagonal (N &times; (N &minus; 1)).</p>
+              </div>
+            </div>
+            <div class="card-body no-pad">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Simbol</th><th class="text-left">Keterangan</th><th>Jumlah Pasangan</th><th>Nilai Ambang</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>c&#772;</strong></td><td class="text-left">Ambang Concordance (&Sigma; c<sub>kl</sub> / ${res.pairCount})</td><td class="num">${res.pairCount}</td><td class="num"><strong>${fmt(res.cBar, 4)}</strong></td></tr>
+                    <tr><td><strong>d&#772;</strong></td><td class="text-left">Ambang Discordance (&Sigma; d<sub>kl</sub> / ${res.pairCount})</td><td class="num">${res.pairCount}</td><td class="num"><strong>${fmt(res.dBar, 4)}</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="tahap-5b">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 5b: Matriks Dominan Concordance (F)</h3>
+                <p class="card-subtitle">f<sub>kl</sub> = 1 jika c<sub>kl</sub> &ge; c&#772; (${fmt(res.cBar, 4)}), selain itu 0.</p>
+              </div>
+              <span class="formula-box">Jumlah nilai 1 = <strong>${res.countF1}</strong></span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildPairwiseMatrixTable(res, res.F, true)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-5c">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 5c: Matriks Dominan Discordance (G)</h3>
+                <p class="card-subtitle">g<sub>kl</sub> = 1 jika d<sub>kl</sub> &le; d&#772; (${fmt(res.dBar, 4)}), selain itu 0.</p>
+              </div>
+              <span class="formula-box">Jumlah nilai 1 = <strong>${res.countG1}</strong></span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildPairwiseMatrixTable(res, res.G, true)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-6">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 6: Matriks Aggregate Dominance (E)</h3>
+                <p class="card-subtitle">e<sub>kl</sub> = f<sub>kl</sub> &times; g<sub>kl</sub>. Nilai 1 berarti alternatif baris mendominasi alternatif kolom.</p>
+              </div>
+              <span class="formula-box">Jumlah nilai 1 = <strong>${res.countE1}</strong></span>
+            </div>
+            <div class="card-body no-pad"><div class="table-wrap">${buildPairwiseMatrixTable(res, res.E, true)}</div></div>
+          </div>
+
+          <div class="card" id="tahap-7">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tahap 7: Eliminasi &amp; Perankingan (Menang, Kalah, Selisih M&minus;K, Rank ELECTRE)</h3>
+                <p class="card-subtitle">Menang = jumlah baris E; Kalah = jumlah kolom E; Rank ELECTRE diurutkan dari M&minus;K terbesar.</p>
+              </div>
+            </div>
+            <div class="card-body no-pad">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Kode</th><th class="text-left">Nama Karyawan</th><th>Menang</th><th>Kalah</th><th>Selisih (M&minus;K)</th><th>Rank ELECTRE</th><th>Rata Terbobot</th></tr>
+                  </thead>
+                  <tbody>
+                    ${res.rowsUnsorted
+                      .map(
+                        (r) => `
+                      <tr>
+                        <td><strong>${escapeHtml(r.code)}</strong></td>
+                        <td class="text-left">${escapeHtml(r.name)}</td>
+                        <td class="num">${r.menang}</td>
+                        <td class="num">${r.kalah}</td>
+                        <td class="num"><strong>${r.selisihMK}</strong></td>
+                        <td class="num"><strong>${r.electreRank}</strong></td>
+                        <td class="num">${fmt(r.weightedAvg, 4)}</td>
+                      </tr>`
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // RENDER: HALAMAN 5: HASIL & REKOMENDASI
+      function renderHasil(res) {
+        const kpiEl = document.getElementById("hasilKpiGrid");
+        const corrKpi = res.showHrdComparison
+          ? `<div class="kpi-card">
+               <div class="kpi-label">Korelasi Rank (Pearson)</div>
+               <div class="kpi-value">${fmt(res.correlation, 3)}</div>
+               <div class="kpi-sub">Keselarasan ELECTRE vs HRD 2023</div>
+             </div>`
+          : `<div class="kpi-card">
+               <div class="kpi-label">Jumlah Karyawan (N)</div>
+               <div class="kpi-value">${res.employees.length}</div>
+               <div class="kpi-sub">${res.pairCount} pasangan perbandingan</div>
+             </div>`;
+
+        kpiEl.innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">Ambang Concordance (c&#772;)</div>
+            <div class="kpi-value">${fmt(res.cBar, 4)}</div>
+            <div class="kpi-sub">F = 1 sebanyak <strong>${res.countF1}</strong> dari ${res.pairCount} pasangan</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ambang Discordance (d&#772;)</div>
+            <div class="kpi-value">${fmt(res.dBar, 4)}</div>
+            <div class="kpi-sub">G = 1 sebanyak <strong>${res.countG1}</strong> dari ${res.pairCount} pasangan</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Dominansi Agregat (E = 1)</div>
+            <div class="kpi-value">${res.countE1}</div>
+            <div class="kpi-sub">${fmt((res.countE1 / res.pairCount) * 100, 2)}% dari ${res.pairCount} pasangan</div>
+          </div>
+          ${corrKpi}
+        `;
+
+        const top3 = res.rowsSorted.slice(0, 3);
+        const labels = ["Peringkat #1 (Prioritas Utama)", "Peringkat #2 (Prioritas Utama)", "Peringkat #3 (Prioritas Utama)"];
+        document.getElementById("top3Grid").innerHTML = top3
+          .map(
+            (r, idx) => `
+          <div class="podium-card rank-${idx + 1}">
+            <span class="podium-badge">${labels[idx]}</span>
+            <h3 class="podium-name">${escapeHtml(r.name)}</h3>
+            <div class="podium-code">Kode: <strong>${escapeHtml(r.code)}</strong> &bull; <span class="badge ${getRecommendationBadgeClass(r.recommendation)}">${escapeHtml(r.recommendation)}</span></div>
+            <div class="podium-metrics">
+              <div class="podium-metric"><span>Menang / Kalah</span><strong>${r.menang} / ${r.kalah}</strong></div>
+              <div class="podium-metric"><span>Selisih (M&minus;K)</span><strong>${r.selisihMK > 0 ? "+" + r.selisihMK : r.selisihMK}</strong></div>
+              <div class="podium-metric"><span>Rata Terbobot</span><strong>${fmt(r.weightedAvg, 4)}</strong></div>
+            </div>
+          </div>`
+          )
+          .join("");
+
+        document.getElementById("tblRankingFinal").innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Urutan</th>
+                <th>Kode</th>
+                <th class="text-left">Nama Karyawan</th>
+                <th>Menang</th>
+                <th>Kalah</th>
+                <th>Selisih (M&minus;K)</th>
+                <th>Rank ELECTRE</th>
+                <th>Rata Terbobot</th>
+                <th>Rekomendasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${res.rowsSorted
+                .map(
+                  (r) => `
+                <tr>
+                  <td class="num"><strong>${r.order}</strong></td>
+                  <td><strong>${escapeHtml(r.code)}</strong></td>
+                  <td class="text-left">${escapeHtml(r.name)}</td>
+                  <td class="num">${r.menang}</td>
+                  <td class="num">${r.kalah}</td>
+                  <td class="num"><strong>${r.selisihMK}</strong></td>
+                  <td class="num">${r.electreRank}</td>
+                  <td class="num">${fmt(r.weightedAvg, 4)}</td>
+                  <td><span class="badge ${getRecommendationBadgeClass(r.recommendation)}">${escapeHtml(r.recommendation)}</span></td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        `;
+
+        const hrdCard = document.getElementById("hrdCompareCard");
+        const hrdNote = document.getElementById("hrdCompareHiddenNote");
+
+        if (res.showHrdComparison) {
+          hrdCard.classList.remove("hidden");
+          hrdNote.classList.add("hidden");
+
+          document.getElementById("correlBadge").innerHTML =
+            `<span class="formula-box">Korelasi Pearson r = <strong>${fmt(res.correlation, 4)}</strong> (&approx; ${fmt(res.correlation, 3)})</span>`;
+
+          const sameCount = res.rowsSorted.filter((r) => r.rankDiff === 0).length;
+          const upCount = res.rowsSorted.filter((r) => r.rankDiff > 0).length;
+          const downCount = res.rowsSorted.filter((r) => r.rankDiff < 0).length;
+
+          document.getElementById("tblCompareHrd").innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Urutan</th>
+                  <th>Kode</th>
+                  <th class="text-left">Nama Karyawan</th>
+                  <th>Nilai HRD 2023</th>
+                  <th>Rank HRD</th>
+                  <th>Rank ELECTRE</th>
+                  <th>Selisih Rank (HRD &minus; ELECTRE)</th>
+                  <th class="text-left">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${res.rowsSorted
+                  .map((r) => {
+                    let ket = "Tetap";
+                    if (r.rankDiff > 0) ket = "Naik " + r.rankDiff + " peringkat";
+                    else if (r.rankDiff < 0) ket = "Turun " + Math.abs(r.rankDiff) + " peringkat";
+                    return `
+                    <tr>
+                      <td class="num">${r.order}</td>
+                      <td><strong>${escapeHtml(r.code)}</strong></td>
+                      <td class="text-left">${escapeHtml(r.name)}</td>
+                      <td class="num">${fmt(r.hrdScore, 2)}</td>
+                      <td class="num">${r.hrdRank}</td>
+                      <td class="num"><strong>${r.electreRank}</strong></td>
+                      <td class="num">${fmtDiff(r.rankDiff)}</td>
+                      <td class="text-left" style="color:var(--text-muted);">${ket}</td>
+                    </tr>`;
+                  })
+                  .join("")}
+              </tbody>
+              <tfoot>
+                <tr style="background:#f1f5f9; font-weight:700;">
+                  <td colspan="4" class="text-left">Ringkasan: Tetap ${sameCount}, Naik ${upCount}, Turun ${downCount} karyawan</td>
+                  <td colspan="2">Korelasi Pearson</td>
+                  <td colspan="2" class="num">${fmt(res.correlation, 4)} (&approx; ${fmt(res.correlation, 3)})</td>
+                </tr>
+              </tfoot>
+            </table>
+          `;
+        } else {
+          hrdCard.classList.add("hidden");
+          hrdNote.classList.remove("hidden");
+        }
+      }
+
+      function buildCsvContent(res) {
+        const esc = (v) => {
+          const s = v === null || v === undefined ? "" : String(v);
+          return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+        const headers = [
+          "Urutan", "Kode", "Nama Karyawan", "Menang", "Kalah",
+          "Selisih (M-K)", "Rank ELECTRE", "Rata Terbobot", "Rekomendasi"
+        ];
+        if (res.showHrdComparison) {
+          headers.push("Nilai HRD 2023", "Rank HRD", "Selisih Rank");
+        }
+        const lines = [headers.map(esc).join(",")];
+        res.rowsSorted.forEach((r) => {
+          const cols = [
+            r.order, r.code, r.name, r.menang, r.kalah,
+            r.selisihMK, r.electreRank, fmt(r.weightedAvg, 4), r.recommendation
+          ];
+          if (res.showHrdComparison) {
+            cols.push(fmt(r.hrdScore, 2), r.hrdRank, r.rankDiff);
+          }
+          lines.push(cols.map(esc).join(","));
+        });
+        return "\uFEFF" + lines.join("\r\n");
+      }
+
+      function downloadCsv() {
+        if (!lastResult) return;
+        const csv = buildCsvContent(lastResult);
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "hasil_electre_spk.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function buildPdfReportHtml(res) {
+        const nowStr = new Date().toLocaleDateString("id-ID", {
+          day: "2-digit", month: "long", year: "numeric"
+        });
+
+        const rankRows = res.rowsSorted
+          .map(
+            (r) => `
+          <tr>
+            <td>${r.order}</td>
+            <td><strong>${escapeHtml(r.code)}</strong></td>
+            <td class="left">${escapeHtml(r.name)}</td>
+            <td>${r.menang}</td>
+            <td>${r.kalah}</td>
+            <td><strong>${r.selisihMK}</strong></td>
+            <td>${r.electreRank}</td>
+            <td>${fmt(r.weightedAvg, 4)}</td>
+            <td>${escapeHtml(r.recommendation)}</td>
+          </tr>`
+          )
+          .join("");
+
+        let hrdSection = "";
+        if (res.showHrdComparison) {
+          const hrdRows = res.rowsSorted
+            .map((r) => {
+              const diffTxt = r.rankDiff > 0 ? "+" + r.rankDiff : String(r.rankDiff);
+              return `
+              <tr>
+                <td>${r.order}</td>
+                <td><strong>${escapeHtml(r.code)}</strong></td>
+                <td class="left">${escapeHtml(r.name)}</td>
+                <td>${fmt(r.hrdScore, 2)}</td>
+                <td>${r.hrdRank}</td>
+                <td><strong>${r.electreRank}</strong></td>
+                <td>${diffTxt}</td>
+              </tr>`;
+            })
+            .join("");
+
+          hrdSection = `
+            <h2 style="margin-top:18px;">Perbandingan Peringkat ELECTRE vs HRD 2023</h2>
+            <p class="meta">Korelasi Pearson: <strong>${fmt(res.correlation, 4)}</strong> (&approx; ${fmt(res.correlation, 3)})</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Urutan</th>
+                  <th>Kode</th>
+                  <th class="left">Nama Karyawan</th>
+                  <th>Nilai HRD 2023</th>
+                  <th>Rank HRD</th>
+                  <th>Rank ELECTRE</th>
+                  <th>Selisih Rank</th>
+                </tr>
+              </thead>
+              <tbody>${hrdRows}</tbody>
+            </table>
+          `;
+        }
+
+        const corrSummary = res.showHrdComparison
+          ? `<div><span>Korelasi Pearson</span><strong>${fmt(res.correlation, 3)}</strong></div>`
+          : `<div><span>Jumlah Karyawan</span><strong>${res.employees.length}</strong></div>`;
+
+        return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hasil ELECTRE - PT. Rizky Rijaya Karya</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; font-size: 11px; margin: 0; }
+    h1 { font-size: 15px; margin: 0 0 3px; }
+    h2 { font-size: 13px; margin: 14px 0 6px; }
+    .meta { color: #475569; font-size: 10.5px; margin: 0 0 10px; }
+    .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .summary div { border: 1px solid #cbd5e1; border-radius: 5px; padding: 6px 8px; background: #f8fafc; }
+    .summary span { display: block; font-size: 9.5px; color: #475569; }
+    .summary strong { font-size: 13px; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th, td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; }
+    th { background: #e2e8f0; font-size: 10px; }
+    td.left, th.left { text-align: left; }
+    tr { page-break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <h1>Laporan Hasil Pemeringkatan Kinerja Karyawan (Metode ELECTRE)</h1>
+  <p class="meta">Divisi Sales PT. Rizky Rijaya Karya | Dicetak: ${escapeHtml(nowStr)}</p>
+  <div class="summary">
+    <div><span>Ambang Concordance (c&#772;)</span><strong>${fmt(res.cBar, 4)} (F=1: ${res.countF1})</strong></div>
+    <div><span>Ambang Discordance (d&#772;)</span><strong>${fmt(res.dBar, 4)} (G=1: ${res.countG1})</strong></div>
+    <div><span>Dominansi Agregat (E=1)</span><strong>${res.countE1} / ${res.pairCount}</strong></div>
+    ${corrSummary}
+  </div>
+  <h2>Ranking Terurut &amp; Rekomendasi</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Urutan</th>
+        <th>Kode</th>
+        <th class="left">Nama Karyawan</th>
+        <th>Menang</th>
+        <th>Kalah</th>
+        <th>Selisih (M-K)</th>
+        <th>Rank ELECTRE</th>
+        <th>Rata Terbobot</th>
+        <th>Rekomendasi</th>
+      </tr>
+    </thead>
+    <tbody>${rankRows}</tbody>
+  </table>
+  ${hrdSection}
+</body>
+</html>`;
+      }
+
+      function downloadPdf() {
+        if (!lastResult) return;
+        const reportHtml = buildPdfReportHtml(lastResult);
+        const iframe = document.createElement("iframe");
+        iframe.style.position = "fixed";
+        iframe.style.right = "0";
+        iframe.style.bottom = "0";
+        iframe.style.width = "0";
+        iframe.style.height = "0";
+        iframe.style.border = "0";
+        document.body.appendChild(iframe);
+
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        doc.open();
+        doc.write(reportHtml);
+        doc.close();
+
+        const cleanup = () => {
+          if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        };
+        iframe.contentWindow.onafterprint = cleanup;
+        setTimeout(() => {
+          iframe.contentWindow.focus();
+          iframe.contentWindow.print();
+          setTimeout(cleanup, 60000);
+        }, 150);
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchPage(btn.getAttribute("data-page")));
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        if (!confirm("Kembalikan seluruh data karyawan, nilai, dan bobot kriteria ke data awal 2023?")) {
+          return;
+        }
+        appState = {
+          criteria: deepClone(DEFAULT_CRITERIA),
+          employees: deepClone(DEFAULT_EMPLOYEES)
+        };
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        selectedScoreEmpCode = appState.employees[0].code;
+        employeeSearchQuery = "";
+        document.getElementById("empSearchInput").value = "";
+        resetEmpForm();
+        hideEmpFormMessage();
+        hideScoreFormMessage();
+        document.getElementById("weightMsg").classList.add("hidden");
+        updateHeaderStatus();
+        renderEmployeesCrud();
+        renderScorePage();
+        renderCriteriaTable();
+        runCalculationAndRender();
+      });
+
+      document.getElementById("btnRunElectre").addEventListener("click", () => {
+        runCalculationAndRender();
+      });
+      document.getElementById("btnRecomputeBanner").addEventListener("click", () => {
+        runCalculationAndRender();
+      });
+
+      document.getElementById("btnDownloadCsv").addEventListener("click", downloadCsv);
+      document.getElementById("btnDownloadPdf").addEventListener("click", downloadPdf);
+
+      document.getElementById("empForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideEmpFormMessage();
+        const origCode = document.getElementById("empEditOriginalCode").value.trim();
+        const code = document.getElementById("empCodeInput").value.trim().toUpperCase();
+        const name = document.getElementById("empNameInput").value.trim();
+
+        if (!code || !name) {
+          showEmpFormMessage("danger", "Kode dan nama karyawan wajib diisi.");
+          return;
+        }
+
+        const duplicate = appState.employees.find(
+          (emp) => emp.code.toUpperCase() === code && emp.code !== origCode
+        );
+        if (duplicate) {
+          showEmpFormMessage("danger", 'Kode karyawan "' + code + '" sudah digunakan. Gunakan kode yang unik.');
+          return;
+        }
+
+        if (origCode) {
+          const target = appState.employees.find((emp) => emp.code === origCode);
+          if (target) {
+            target.code = code;
+            target.name = name;
+            if (selectedScoreEmpCode === origCode) selectedScoreEmpCode = code;
+            showEmpFormMessage("success", "Data karyawan " + code + " (" + name + ") berhasil diperbarui.");
+          }
+          resetEmpForm();
+        } else {
+          appState.employees.push({
+            code,
+            name,
+            periods: [
+              Array(9).fill(null),
+              Array(9).fill(null),
+              Array(9).fill(null)
+            ]
+          });
+          selectedScoreEmpCode = code;
+          showEmpFormMessage("success", "Karyawan " + code + " (" + name + ") berhasil ditambahkan. Silakan lengkapi nilainya di halaman Input Nilai.");
+          resetEmpForm();
+        }
+
+        saveState();
+        updateHeaderStatus();
+        renderEmployeesCrud();
+        renderScorePage();
+        setBannerStale(true);
+      });
+
+      document.getElementById("empCancelEditBtn").addEventListener("click", () => {
+        resetEmpForm();
+        hideEmpFormMessage();
+      });
+
+      document.getElementById("empSearchInput").addEventListener("input", (e) => {
+        employeeSearchQuery = e.target.value;
+        renderEmployeesCrud();
+      });
+
+      document.getElementById("tblEmployeesCrud").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const code = btn.getAttribute("data-code");
+        const emp = appState.employees.find((item) => item.code === code);
+        if (!emp) return;
+
+        if (action === "go-score") {
+          selectedScoreEmpCode = code;
+          hideScoreFormMessage();
+          renderScorePage();
+          switchPage("page-nilai");
+        } else if (action === "edit-emp") {
+          hideEmpFormMessage();
+          document.getElementById("empEditOriginalCode").value = emp.code;
+          document.getElementById("empCodeInput").value = emp.code;
+          document.getElementById("empNameInput").value = emp.name;
+          document.getElementById("empFormTitle").textContent = "Ubah Data Karyawan (" + emp.code + ")";
+          document.getElementById("empSubmitBtn").textContent = "Simpan Perubahan";
+          document.getElementById("empCancelEditBtn").classList.remove("hidden");
+          document.getElementById("empCodeInput").focus();
+        } else if (action === "delete-emp") {
+          if (appState.employees.length <= 2) {
+            showEmpFormMessage("danger", "Minimal 2 karyawan harus dipertahankan.");
+            return;
+          }
+          if (!confirm("Hapus karyawan " + emp.code + " (" + emp.name + ") beserta seluruh nilai periodenya?")) {
+            return;
+          }
+          appState.employees = appState.employees.filter((item) => item.code !== code);
+          if (document.getElementById("empEditOriginalCode").value === code) {
+            resetEmpForm();
+          }
+          if (selectedScoreEmpCode === code) {
+            selectedScoreEmpCode = appState.employees[0] ? appState.employees[0].code : "";
+          }
+          saveState();
+          updateHeaderStatus();
+          renderEmployeesCrud();
+          renderScorePage();
+          setBannerStale(true);
+          showEmpFormMessage("success", "Karyawan " + code + " berhasil dihapus.");
+        }
+      });
+
+      document.getElementById("scorePeriodTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".subtab-btn");
+        if (!btn) return;
+        document.querySelectorAll("#scorePeriodTabs .subtab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeScorePeriod = Number(btn.getAttribute("data-period"));
+        hideScoreFormMessage();
+        renderScorePage();
+      });
+
+      document.getElementById("scoreEmpSelect").addEventListener("change", (e) => {
+        selectedScoreEmpCode = e.target.value;
+        hideScoreFormMessage();
+        renderScorePage();
+      });
+
+      document.getElementById("tblPeriodOverview").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='select-score-emp']");
+        if (!btn) return;
+        selectedScoreEmpCode = btn.getAttribute("data-code");
+        hideScoreFormMessage();
+        renderScorePage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("scoreForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideScoreFormMessage();
+        const emp = appState.employees.find((item) => item.code === selectedScoreEmpCode);
+        if (!emp) return;
+
+        const inputs = Array.from(document.querySelectorAll("#scoreInputsGrid .score-input"));
+        const newVals = [];
+        let hasError = false;
+
+        inputs.forEach((inp) => {
+          inp.classList.remove("invalid");
+          const raw = inp.value.trim();
+          const num = Number(raw);
+          if (raw === "" || !Number.isInteger(num) || num < 1 || num > 5) {
+            inp.classList.add("invalid");
+            hasError = true;
+          } else {
+            newVals.push(num);
+          }
+        });
+
+        if (hasError || newVals.length !== 9) {
+          showScoreFormMessage("danger", "Semua kriteria C1–C9 wajib diisi dengan angka bulat 1 sampai 5 sebelum disimpan.");
+          return;
+        }
+
+        emp.periods[activeScorePeriod] = newVals;
+        saveState();
+        updateHeaderStatus();
+        renderEmployeesCrud();
+        renderScorePage();
+        setBannerStale(true);
+        showScoreFormMessage(
+          "success",
+          "Nilai " + emp.code + " (" + emp.name + ") untuk periode " + PERIOD_NAMES[activeScorePeriod] + " berhasil disimpan. Klik 'Hitung ELECTRE' untuk memperbarui peringkat."
+        );
+      });
+
+      document.getElementById("tblCriteria").addEventListener("input", (e) => {
+        const inp = e.target;
+        if (!inp.classList.contains("scale-input")) return;
+        const idx = Number(inp.getAttribute("data-crit-idx"));
+        const val = parseFloat(inp.value);
+        const msgEl = document.getElementById("weightMsg");
+
+        if (isNaN(val) || val <= 0) {
+          msgEl.textContent = "Skala kriteria " + appState.criteria[idx].code + " harus lebih dari 0.";
+          msgEl.classList.remove("hidden");
+          return;
+        }
+
+        msgEl.classList.add("hidden");
+        appState.criteria[idx].scale = val;
+        saveState();
+        updateHeaderStatus();
+        updateCriteriaWeightsInPlace();
+        setBannerStale(true);
+      });
+
+      window.__SPK_ELECTRE__ = {
+        computeElectre,
+        getRecommendation,
+        buildCsvContent,
+        DEFAULT_CRITERIA,
+        DEFAULT_EMPLOYEES
+      };
+
+      updateHeaderStatus();
+      renderEmployeesCrud();
+      renderScorePage();
+      renderCriteriaTable();
+      runCalculationAndRender();
+    })();
+  </script>
+</body>
+</html>
